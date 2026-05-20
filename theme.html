@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    :root {
+      --bg: white;
+      --text: black;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111;
+      --text: white;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: 0.3s;
+    }
+
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="themeBtn">Toggle Theme</button>
+
+  <h1>Hello World</h1>
+
+  <script>
+    const btn = document.getElementById("themeBtn");
+
+    btn.addEventListener("click", () => {
+
+      if (document.documentElement.getAttribute("data-theme") === "dark") {
+        document.documentElement.removeAttribute("data-theme");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+
+    });
+  </script>
+
+</body>
+</html>
